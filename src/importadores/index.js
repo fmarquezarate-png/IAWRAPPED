@@ -1,6 +1,7 @@
 import { ErrorDeImportacion } from './errores.js';
 import { MAXIMO, abrirZip, leerTexto } from './zip.js';
 import { desdeClaude, esDeClaude } from './claude.js';
+import { esSesion, lectorDeSesiones } from './claudeCode.js';
 import { desdeProyectos, esDeProyectos } from './proyectos.js';
 
 const base = (ruta) => ruta.split('/').pop();
@@ -30,9 +31,15 @@ export async function leer(archivo) {
     return interpretar(await archivo.text());
   }
   if (!/\.zip$/i.test(archivo.name)) throw new ErrorDeImportacion('Elige el ZIP tal como lo descargaste, sin abrirlo.');
-  const chats = (await abrirZip(archivo)).filter((e) => /^conversations([-_]?\d+)?\.json$/i.test(base(e.nombre)));
-  if (!chats.length) throw new ErrorDeImportacion('En este ZIP no están tus chats. El de Claude se llama conversations-000.zip. El de Claude Code no trae conversaciones.');
+  const entradas = await abrirZip(archivo);
+  const chats = entradas.filter((e) => /^conversations([-_]?\d+)?\.json$/i.test(base(e.nombre)));
+  // Del resto del ZIP no se abre nada: una copia de la carpeta .claude puede llevar credenciales.
+  const sesiones = entradas.filter((e) => esSesion(e.nombre));
+  if (!chats.length && !sesiones.length) throw new ErrorDeImportacion('En este ZIP no están tus chats. El de Claude se llama conversations-000.zip. El de Claude Code tiene que llevar la carpeta «projects» de tu ordenador.');
   const partes = [];
+  const lector = lectorDeSesiones();
+  for (const e of sesiones) lector.leer(await leerTexto(archivo, e));
+  partes.push({ conversaciones: lector.conversaciones(), proyectos: [] });
   for (const e of chats) partes.push(interpretar(await leerTexto(archivo, e)));
   return unir(partes);
 }

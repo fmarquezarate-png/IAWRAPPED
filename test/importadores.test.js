@@ -3,6 +3,7 @@ import { leer, unir } from '../src/importadores/index.js';
 import { abrirZip, leerTexto } from '../src/importadores/zip.js';
 import { resumenesPorAnio } from '../src/calculo/resumen.js';
 import { EXPORTACION } from './datos-inventados/claude.js';
+import { ARCHIVOS } from './datos-inventados/claudeCode.js';
 import { zip } from './datos-inventados/zip.js';
 
 const leerTodo = async (archivos) => unir(await Promise.all(archivos.map(leer)));
@@ -70,5 +71,20 @@ describe('proyectos de Claude Code', () => {
     const { proyectos: ps } = await leerTodo([proyectos([null, { nombre: 'x'.repeat(99), dias: { ayer: 1, '2026-01-01': -1, '2026-01-02': 2 } }])]);
     expect(ps).toEqual([{ nombre: 'x'.repeat(40), dias: [['2026-01-02', 2]] }]);
     await expect(leer(proyectos([]))).rejects.toThrow(/vacío o dañado/);
+  });
+});
+
+describe('sesiones de Claude Code en el ordenador', () => {
+  const copia = () => archivo('settings.zip', zip(ARCHIVOS));
+  it('cuenta solo lo que escribió la persona, una vez', async () => {
+    const cs = await importar([copia()]);
+    expect(cs.map((c) => [c.ia, c.mensajes.map((m) => m.texto)])).toEqual([
+      ['Claude Code', ['Arregla el botón, por favor', 'Mira esto', '']],
+      ['Claude Code', ['Otra sesión']],
+    ]);
+  });
+  it('se suma a los chats de Claude y aparece en el reparto', async () => {
+    const [r] = resumenesPorAnio(await importar([bueno(), copia()]));
+    expect(r.ias.map((i) => [i.nombre, i.n])).toEqual([['Claude Code', 4], ['Claude', 3]]);
   });
 });

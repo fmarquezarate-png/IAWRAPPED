@@ -14,6 +14,8 @@ De cada conversación, `uuid`, `name` y `chat_messages`. De cada mensaje, `sende
 
 **Claude Code:** `claude_code_cloud-000.zip` solo trae las tareas programadas y sus ejecuciones, no las sesiones (visto en una exportación real el 24/12/2026). No sirve para el resumen.
 
+Las conversaciones están en el ordenador, también las de la extensión de VS Code: `.claude/projects/<carpeta>/<sesión>.jsonl` (contrastado con una copia real el 24/12/2026). Por defecto se borran a los 30 días. De cada línea con `type: "user"` se usan `uuid`, `sessionId`, `timestamp` y `message.content`. Fuera: resultados de herramientas, `isMeta`, `isSidechain`, `isCompactSummary`, `origin` que no sea `human`, subagentes, órdenes y texto pegado. Del ZIP no se abre nada más: puede llevar credenciales.
+
 **ChatGPT:** pendiente de ver su formato real.
 
 ## Formato común

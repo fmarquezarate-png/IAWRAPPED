@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.7.0 · 24/12/2026
+### Añadido
+- Importador de Claude Code: lee un ZIP con las sesiones guardadas en el ordenador, también las de VS Code.
+
 ## 0.6.1 · 24/12/2026
 ### Corregido
 - El comprobador deja elegir archivos `.jsonl`, como el historial de Claude Code.
