@@ -22,5 +22,8 @@ Antes de animar, `direccion-de-movimiento`; antes de dar por buena una pantalla,
 ## Comprobar antes de subir
 `npm test` y `npm run qa` (tiene que terminar en `SIN ERRORES`). Cada cambio visible sube la versión de `package.json` y se apunta en `CHANGELOG.md`.
 
+## Ramas
+Todo se sube a `main` (decisión de Fran, 24/12/2026), que será la rama que publique Vercel. Antes, las pruebas en verde.
+
 ## Commits
 En castellano, con prefijo `docs:`, `feat:`, `fix:`, `refactor:` o `chore:`.
