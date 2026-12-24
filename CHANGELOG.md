@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.5.1 · 24/12/2026
+### Corregido
+- Se explica que la exportación de Claude Code no trae conversaciones.
+
 ## 0.5.0 · 24/12/2026
 ### Añadido
 - Se pueden ir sumando archivos: todo acaba en un solo resumen, sin repetir conversaciones.

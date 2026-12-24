@@ -89,7 +89,7 @@ export default function Inicio({ carga, onCarga, onEjemplo, onResumen }) {
           <li>Descarga la que se llama <strong>conversations-000.zip</strong>. El enlace caduca a las 24 horas.</li>
           <li>Vuelve aquí y elígelo sin abrirlo.</li>
         </ol>
-        <p>Claude Code y ChatGPT llegarán pronto. Podrás sumarlos al mismo resumen.</p>
+        <p>ChatGPT llegará pronto y podrás sumarlo al mismo resumen. Claude Code no se puede incluir: su exportación no trae las conversaciones.</p>
       </section>
     </main>
   );

@@ -12,7 +12,9 @@
 ### Claude: qué campos se usan
 De cada conversación, `uuid`, `name` y `chat_messages`. De cada mensaje, `sender` (`human` o `assistant`), `created_at` y los bloques de `content` con `type: "text"` (o `text`, si no hay bloques). Se descartan los bloques con `hidden` o `injection_source`: los añade la aplicación. Los adjuntos no cuentan como palabras escritas.
 
-ChatGPT y Claude Code: pendientes de ver su formato real.
+**Claude Code:** `claude_code_cloud-000.zip` solo trae las tareas programadas y sus ejecuciones, no las sesiones (visto en una exportación real el 24/12/2026). No sirve para el resumen.
+
+**ChatGPT:** pendiente de ver su formato real.
 
 ## Formato común
 Cada importador entrega conversaciones con: IA de origen, título, fecha, y mensajes con quién habla, cuándo, texto y modelo (si consta). Todo lo demás se descarta.

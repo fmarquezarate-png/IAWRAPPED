@@ -29,7 +29,7 @@ export async function leer(archivo) {
   }
   if (!/\.zip$/i.test(archivo.name)) throw new ErrorDeImportacion('Elige el ZIP tal como lo descargaste, sin abrirlo.');
   const chats = (await abrirZip(archivo)).filter((e) => /^conversations([-_]?\d+)?\.json$/i.test(base(e.nombre)));
-  if (!chats.length) throw new ErrorDeImportacion('En este ZIP no están tus chats. El de Claude se llama conversations-000.zip. Las sesiones de Claude Code todavía no las sabemos leer.');
+  if (!chats.length) throw new ErrorDeImportacion('En este ZIP no están tus chats. El de Claude se llama conversations-000.zip. El de Claude Code no trae conversaciones.');
   const todas = [];
   for (const e of chats) todas.push(...interpretar(await leerTexto(archivo, e)));
   return todas;
