@@ -1,0 +1,33 @@
+# Exportaciones reales de chats: NUNCA al repo (es público)
+datos-privados/
+*.zip
+*.tgz
+*.dms
+conversations*.json
+chat.html
+MyActivity*.json
+MyActivity*.html
+MiActividad*
+Takeout/
+users.json
+user.json
+memories.json
+projects.json
+shared_conversations.json
+message_feedback.json
+
+# Claves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Construcción y sistema
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.DS_Store
