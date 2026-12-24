@@ -1,5 +1,6 @@
 import { gracias, palabras, porFavor } from './texto.js';
 import { temaDe } from './temas.js';
+import { construidoEn } from './construido.js';
 import { personalidad } from './personalidad.js';
 
 const DIA = 86_400_000;
@@ -28,7 +29,7 @@ export function rachaMasLarga(dias) {
  * Formato: { ia, titulo, mensajes: [{ de: 'persona' | 'ia', fecha: Date, texto }] }
  * Devuelve null si no hay ningún mensaje de la persona en ese año.
  */
-export function resumenDelAnio(conversaciones, { anio, hasta }) {
+export function resumenDelAnio(conversaciones, { anio, hasta, proyectos = [] }) {
   const porHora = Array(24).fill(0);
   const porMes = Array(12).fill(0);
   const porDia = new Map();
@@ -87,6 +88,7 @@ export function resumenDelAnio(conversaciones, { anio, hasta }) {
     racha: { dias: racha.dias, desde: fechaDe(racha.desde), hasta: fechaDe(racha.hasta) },
     temas: mayorAMenor(porTema, chats),
     ias: mayorAMenor(porIa, mensajes),
+    construido: construidoEn(proyectos, anio),
     modales: { porFavor: favores, gracias: gracia },
     personalidad: personalidad({
       noche: suma(porHora.filter((_, h) => esNoche(h))) / mensajes,
@@ -100,7 +102,7 @@ export function resumenDelAnio(conversaciones, { anio, hasta }) {
 }
 
 /** Un resumen por cada año con mensajes, del más reciente al más antiguo. El último llega hasta la última fecha del archivo. */
-export function resumenesPorAnio(conversaciones) {
+export function resumenesPorAnio(conversaciones, proyectos = []) {
   const anios = new Set();
   let ultima = 0;
   for (const c of conversaciones) for (const m of c.mensajes) {
@@ -109,5 +111,5 @@ export function resumenesPorAnio(conversaciones) {
   }
   const fin = new Date(ultima);
   return [...anios].sort((a, b) => b - a).map((anio) =>
-    resumenDelAnio(conversaciones, { anio, hasta: anio === fin.getFullYear() ? fin : new Date(anio, 11, 31) }));
+    resumenDelAnio(conversaciones, { anio, proyectos, hasta: anio === fin.getFullYear() ? fin : new Date(anio, 11, 31) }));
 }

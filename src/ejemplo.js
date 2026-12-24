@@ -15,6 +15,9 @@ const ASUNTOS = [
 ];
 const COLETILLAS = ['Vamos paso a paso y dime qué harías tú primero.', 'Dame tres opciones y quédate con una.', 'Ten en cuenta que tengo poco tiempo y que prefiero algo sencillo.', 'No te enrolles mucho.', 'Compáralo con lo que me dijiste antes, porque creo que se contradice.'];
 
+const PROYECTOS = [['Recetario', 214], ['Blog de viajes', 88], ['Cuentas de casa', 61], ['Quiz de cine', 34], ['Lista de la compra', 19], ['Tarjeta de boda', 6]]
+  .map(([nombre, n], i) => ({ nombre, dias: [[`${ANIO}-0${i + 2}-14`, Math.ceil(n * 0.4)], [`${ANIO}-0${i + 3}-02`, Math.floor(n * 0.6)]] }));
+
 function azarCon(semilla) {
   let s = semilla;
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -45,5 +48,5 @@ export function crearEjemplo() {
       conversaciones.push({ ia, titulo, mensajes });
     }
   }
-  return { conversaciones, anio: ANIO, hasta: HASTA };
+  return { conversaciones, proyectos: PROYECTOS, anio: ANIO, hasta: HASTA };
 }

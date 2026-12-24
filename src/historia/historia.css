@@ -18,7 +18,7 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 .p-primera, .p-temas { background: var(--rosa); color: var(--tinta); }
 .p-total, .p-reparto { background: var(--tinta); color: var(--blanco); }
 .p-modales { background: var(--cielo); color: var(--tinta); }
-.p-hora { background: var(--azul); color: var(--blanco); }
+.p-hora, .p-construido { background: var(--azul); color: var(--blanco); }
 .p-palabras, .p-personalidad { background: var(--tomate); color: var(--tinta); }
 .pantalla { position: absolute; inset: 0; padding: 104px 6cqw 7cqh; }
 .pantalla > div { height: 100%; display: flex; flex-direction: column; }
@@ -47,7 +47,7 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 /* La burbuja que crece hasta ser la pantalla siguiente */
 .cambio { position: absolute; width: 40cqw; height: 40cqw; margin: -20cqw; pointer-events: none; animation: crece .56s cubic-bezier(.6, 0, .75, .4) forwards; }
 .c-apertura, .c-calendario, .c-resumen { color: var(--amarillo); } .c-primera, .c-temas { color: var(--rosa); } .c-total, .c-reparto { color: var(--tinta); }
-.c-hora { color: var(--azul); } .c-modales { color: var(--cielo); } .c-palabras, .c-personalidad { color: var(--tomate); }
+.c-hora, .c-construido { color: var(--azul); } .c-modales { color: var(--cielo); } .c-palabras, .c-personalidad { color: var(--tomate); }
 
 /* 1 · Apertura */
 .apertura { justify-content: space-between; }
@@ -70,7 +70,23 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 .marca { font-size: 19px; font-weight: 650; }
 .centro { fill: var(--tinta); font-size: 46px; font-weight: 900; font-stretch: 100%; letter-spacing: -.02em; }
 
-/* 10 · Personalidad */
+/* 10 · Construido: un edificio que sube planta a planta */
+.construido { justify-content: space-between; gap: 2cqh; }
+.construido > .titular, .construido > .detalle { animation: aparece .45s var(--entra) backwards; }
+
+.construido > .titular { font-size: min(13cqw, 6.6cqh); }
+.construido > .detalle { animation-delay: 1.4s; }
+.edificio { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; display: flex; flex-direction: column-reverse; gap: 3px; }
+.edificio li { position: relative; flex: 1; max-height: 6cqh; min-height: 0; animation: aparece .4s calc(.3s + var(--n) * 130ms) var(--entra) backwards; }
+.edificio li:first-child { flex: 1.7; max-height: 10cqh; }
+.edificio i { position: absolute; inset: 0 auto 0 0; width: var(--ancho); min-width: 3px; background: var(--azul-claro); border-radius: 0 6px 0 0; }
+.edificio li:first-child i { background: var(--amarillo); }
+.edificio span { position: absolute; inset: 0 0 0 calc(var(--ancho) + 8px); display: flex; align-items: center; gap: 6px; font-size: max(13px, min(4cqw, 2.3cqh)); font-weight: 600; line-height: 1; white-space: nowrap; }
+.edificio strong { font-weight: 850; font-stretch: 85%; overflow: hidden; text-overflow: ellipsis; padding: 2px 0; }
+.edificio .ancha span { inset: 0 auto 0 12px; width: calc(var(--ancho) - 20px); color: var(--tinta); }
+.edificio li:first-child span { font-size: min(7cqw, 4cqh); }
+
+/* 11 · Personalidad */
 .retrato { width: 100%; flex: 1; min-height: 0; margin-bottom: 2cqh; overflow: visible; }
 .luna { transform-origin: 200px 196px; animation: brota .7s .05s var(--salta) backwards; }
 .pluma { animation: vuela .75s calc(.25s + var(--n) * 28ms) var(--entra) backwards; }
@@ -140,7 +156,7 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 .modales dd { margin: 0; font-size: min(20cqw, 11cqh); font-weight: 900; font-stretch: 75%; line-height: .9; }
 .modales dt { font-size: max(17px, 5cqw); font-weight: 700; }
 
-/* 11 · Resumen */
+/* 12 · Resumen */
 .resumen { padding-bottom: 62px; }
 .resumen article { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 5cqw 5cqw 4cqw; border-radius: 8cqw 8cqw 8cqw 1cqw; background: var(--azul); color: var(--blanco); transform-origin: 0 100%; animation: brota .6s var(--salta) backwards; }
 .resumen .titular { font-size: min(11.5cqw, 6.4cqh); }

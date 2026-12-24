@@ -5,7 +5,8 @@ import { resumenesPorAnio } from '../src/calculo/resumen.js';
 import { EXPORTACION } from './datos-inventados/claude.js';
 import { zip } from './datos-inventados/zip.js';
 
-const importar = async (archivos) => unir(await Promise.all(archivos.map(leer)));
+const leerTodo = async (archivos) => unir(await Promise.all(archivos.map(leer)));
+const importar = async (archivos) => (await leerTodo(archivos)).conversaciones;
 const json = JSON.stringify(EXPORTACION);
 const archivo = (nombre, datos) => new File([datos], nombre);
 const bueno = () => archivo('conversations-000.zip', zip([['conversations.json', json]]));
@@ -51,5 +52,23 @@ describe('importador de Claude', () => {
     const f = archivo('x.zip', zip([['conversations.json', ' '.repeat(50_000)]], { mentira: 10 }));
     const [e] = await abrirZip(f);
     await expect(leerTexto(f, e, 20_000)).rejects.toThrow(/demasiado grande/);
+  });
+});
+
+describe('proyectos de Claude Code', () => {
+  const proyectos = (lista) => archivo('proyectos.json', JSON.stringify({ formato: 'ia-wrapped-proyectos', version: 1, proyectos: lista }));
+  it('suma su pantalla sin tocar los mensajes', async () => {
+    const solo = resumenesPorAnio((await leerTodo([bueno()])).conversaciones)[0];
+    const { conversaciones, proyectos: ps } = await leerTodo([bueno(), proyectos([
+      { nombre: 'A', dias: { '2026-01-02': 3, '2025-01-02': 50 } }, { nombre: 'B', dias: { '2026-01-02': 4, '2026-02-01': 5 } },
+    ])]);
+    const junto = resumenesPorAnio(conversaciones, ps)[0];
+    expect(junto.construido).toEqual({ proyectos: [{ nombre: 'B', n: 9 }, { nombre: 'A', n: 3 }], cambios: 12, record: { fecha: new Date(2026, 0, 2), n: 7 } });
+    expect({ ...junto, construido: null }).toEqual(solo);
+  });
+  it('descarta datos raros y avisa si no queda nada', async () => {
+    const { proyectos: ps } = await leerTodo([proyectos([null, { nombre: 'x'.repeat(99), dias: { ayer: 1, '2026-01-01': -1, '2026-01-02': 2 } }])]);
+    expect(ps).toEqual([{ nombre: 'x'.repeat(40), dias: [['2026-01-02', 2]] }]);
+    await expect(leer(proyectos([]))).rejects.toThrow(/vacío o dañado/);
   });
 });

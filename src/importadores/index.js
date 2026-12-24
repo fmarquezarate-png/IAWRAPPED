@@ -1,6 +1,7 @@
 import { ErrorDeImportacion } from './errores.js';
 import { MAXIMO, abrirZip, leerTexto } from './zip.js';
 import { desdeClaude, esDeClaude } from './claude.js';
+import { desdeProyectos, esDeProyectos } from './proyectos.js';
 
 const base = (ruta) => ruta.split('/').pop();
 
@@ -9,6 +10,7 @@ function interpretar(texto) {
   try { datos = JSON.parse(texto.replace(/^\uFEFF/, '')); } catch {
     throw new ErrorDeImportacion('El archivo está incompleto o dañado. Vuelve a descargarlo.');
   }
+  if (esDeProyectos(datos)) return { conversaciones: [], proyectos: desdeProyectos(datos) };
   if (Array.isArray(datos?.data_files)) {
     throw new ErrorDeImportacion('Este archivo es la lista de descargas de Claude, no tus chats. Ábrelo, descarga el que se llama conversations-000.zip y elige ese.');
   }
@@ -17,10 +19,10 @@ function interpretar(texto) {
   }
   if (Array.isArray(datos) && !datos.length) throw new ErrorDeImportacion('El archivo no tiene ninguna conversación.');
   if (!esDeClaude(datos)) throw new ErrorDeImportacion('No reconocemos este archivo. Elige el ZIP de conversaciones de Claude.');
-  return desdeClaude(datos);
+  return { conversaciones: desdeClaude(datos), proyectos: [] };
 }
 
-/** Un archivo → conversaciones en formato común. */
+/** Un archivo → { conversaciones, proyectos } en formato común. */
 export async function leer(archivo) {
   if (!archivo.size) throw new ErrorDeImportacion('El archivo está vacío. Vuelve a descargarlo.');
   if (/\.json$/i.test(archivo.name)) {
@@ -30,14 +32,18 @@ export async function leer(archivo) {
   if (!/\.zip$/i.test(archivo.name)) throw new ErrorDeImportacion('Elige el ZIP tal como lo descargaste, sin abrirlo.');
   const chats = (await abrirZip(archivo)).filter((e) => /^conversations([-_]?\d+)?\.json$/i.test(base(e.nombre)));
   if (!chats.length) throw new ErrorDeImportacion('En este ZIP no están tus chats. El de Claude se llama conversations-000.zip. El de Claude Code no trae conversaciones.');
-  const todas = [];
-  for (const e of chats) todas.push(...interpretar(await leerTexto(archivo, e)));
-  return todas;
+  const partes = [];
+  for (const e of chats) partes.push(interpretar(await leerTexto(archivo, e)));
+  return unir(partes);
 }
 
-/** Junta las conversaciones de varios archivos, sin repetidas. */
-export function unir(listas) {
+/** Junta lo leído de varios archivos, sin repetidos. */
+export function unir(partes) {
   const porId = new Map();
-  for (const lista of listas) for (const c of lista) porId.set(c.id, c);
-  return [...porId.values()];
+  const porNombre = new Map();
+  for (const { conversaciones, proyectos } of partes) {
+    for (const c of conversaciones) porId.set(c.id, c);
+    for (const p of proyectos) porNombre.set(p.nombre, p);
+  }
+  return { conversaciones: [...porId.values()], proyectos: [...porNombre.values()] };
 }

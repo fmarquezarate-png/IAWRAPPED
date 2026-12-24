@@ -5,4 +5,5 @@
 - Se pueden sumar varios archivos (Claude, ChatGPT…) y sale un único resumen.
 - Un archivo malo no estropea los demás, y una conversación repetida cuenta una vez.
 - El reparto entre IA sale de esa suma.
-- Claude Code queda fuera de la suma: su exportación no trae las conversaciones. Está por decidir si se muestra aparte.
+- Claude Code queda fuera de la suma: su exportación no trae las conversaciones. En su lugar, un archivo aparte con los cambios guardados por proyecto añade la pantalla «Lo que has construido» (Fran: «Añade la pantalla»). No se suma a los mensajes.
+- Ese archivo se genera con `herramientas/proyectos.mjs` y nunca entra en este repositorio.

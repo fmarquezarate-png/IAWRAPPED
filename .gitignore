@@ -31,3 +31,6 @@ playwright-report/
 test-results/
 .vercel/
 .DS_Store
+
+# Archivo de proyectos (herramientas/proyectos.mjs): lleva nombres reales
+*proyectos*.json

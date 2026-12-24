@@ -4,16 +4,16 @@ import { ErrorDeImportacion } from './errores.js';
 import { resumenesPorAnio } from '../calculo/resumen.js';
 
 addEventListener('message', async ({ data: archivos }) => {
-  const listas = [];
+  const partes = [];
   const errores = archivos.map(() => null);
   for (const [i, archivo] of archivos.entries()) {
     // Un archivo malo no estropea los demás.
-    try { listas.push(await leer(archivo)); } catch (e) {
+    try { partes.push(await leer(archivo)); } catch (e) {
       errores[i] = e instanceof ErrorDeImportacion ? e.message : 'No hemos podido leer el archivo. Prueba en un ordenador o vuelve a descargarlo.';
     }
   }
-  const todas = unir(listas);
-  const fuentes = {};
-  for (const c of todas) fuentes[c.ia] = (fuentes[c.ia] ?? 0) + 1;
-  postMessage({ errores, fuentes: Object.entries(fuentes), resumenes: resumenesPorAnio(todas) });
+  const { conversaciones, proyectos } = unir(partes);
+  const chats = {};
+  for (const c of conversaciones) chats[c.ia] = (chats[c.ia] ?? 0) + 1;
+  postMessage({ errores, chats: Object.entries(chats), proyectos: proyectos.length, resumenes: resumenesPorAnio(conversaciones, proyectos) });
 });

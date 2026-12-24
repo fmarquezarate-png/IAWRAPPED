@@ -9,6 +9,7 @@ import Calendario from './pantallas/Calendario.jsx';
 import Temas from './pantallas/Temas.jsx';
 import Reparto from './pantallas/Reparto.jsx';
 import Modales from './pantallas/Modales.jsx';
+import Construido from './pantallas/Construido.jsx';
 import Personalidad from './pantallas/Personalidad.jsx';
 import Resumen from './pantallas/Resumen.jsx';
 
@@ -23,6 +24,7 @@ const TODAS = [
   { id: 'temas', Pantalla: Temas, sale: ['50%', '40%'], hay: (r) => r.temas.length >= 3, segundos: 10 },
   { id: 'reparto', Pantalla: Reparto, sale: ['40%', '62%'], hay: (r) => r.ias.length > 1 },
   { id: 'modales', Pantalla: Modales, sale: ['50%', '45%'], hay: (r) => r.modales.porFavor + r.modales.gracias > 0 },
+  { id: 'construido', Pantalla: Construido, sale: ['50%', '70%'], hay: (r) => r.construido, segundos: 10 },
   { id: 'personalidad', Pantalla: Personalidad, sale: ['50%', '40%'], segundos: 10 },
   { id: 'resumen', Pantalla: Resumen, sale: ['50%', '50%'] },
 ];

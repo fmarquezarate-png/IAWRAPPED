@@ -3,7 +3,7 @@ import Burbuja from '../historia/Burbuja.jsx';
 import { plural } from '../historia/formato.js';
 
 const FALLO = 'No hemos podido leer el archivo. Prueba en un ordenador o vuelve a descargarlo.';
-const NADA = { archivos: [], fuentes: [], resumenes: [] };
+const NADA = { archivos: [], chats: [], proyectos: 0, resumenes: [] };
 
 /** `carga` vive en App para que, al salir de la historia, sigan aquí los archivos ya leídos. */
 export const SIN_CARGA = NADA;
@@ -24,17 +24,18 @@ export default function Inicio({ carga, onCarga, onEjemplo, onResumen }) {
     setAvisos([]);
     const acabar = (textos) => { t.terminate(); setLeyendo(false); setAvisos([...new Set(textos)]); };
     t.onerror = () => acabar([FALLO]);
-    t.onmessage = ({ data: { errores, fuentes, resumenes } }) => {
+    t.onmessage = ({ data: { errores, chats, proyectos, resumenes } }) => {
       const buenos = archivos.filter((_, i) => !errores[i]);
       const textos = errores.filter(Boolean);
-      if (buenos.length && !resumenes.length) textos.push('No hay ningún mensaje tuyo en este archivo.');
-      onCarga(resumenes.length ? { archivos: buenos, fuentes, resumenes } : NADA);
+      const vale = resumenes.length > 0 || proyectos > 0;
+      if (buenos.length && !vale) textos.push('No hay ningún mensaje tuyo en este archivo.');
+      onCarga(vale ? { archivos: buenos, chats, proyectos, resumenes } : NADA);
       acabar(textos);
     };
     t.postMessage(archivos);
   };
 
-  const listo = carga.resumenes.length > 0;
+  const listo = carga.archivos.length > 0;
   const entrada = (
     <input
       type="file" accept=".zip,.json" multiple disabled={leyendo}
@@ -54,7 +55,11 @@ export default function Inicio({ carga, onCarga, onEjemplo, onResumen }) {
       {listo ? (
         <section className="listo">
           <h2>Ya tenemos</h2>
-          <ul>{carga.fuentes.map(([ia, n]) => <li key={ia}><strong>{ia}</strong> {plural(n, 'conversación', 'conversaciones')}</li>)}</ul>
+          <ul>
+            {carga.chats.map(([ia, n]) => <li key={ia}><strong>{ia}</strong> {plural(n, 'conversación', 'conversaciones')}</li>)}
+            {carga.proyectos > 0 && <li><strong>Claude Code</strong> {plural(carga.proyectos, 'proyecto', 'proyectos')}</li>}
+          </ul>
+          {!carga.resumenes.length && <p>Añade ahora tus chats para ver el resumen.</p>}
           <label className={`otro${leyendo ? ' leyendo' : ''}`}>{leyendo ? 'Leyendo tus chats…' : 'Añadir otro archivo'}{entrada}</label>
           {carga.resumenes.length > 1 && <h2>¿Qué año quieres ver?</h2>}
           {carga.resumenes.map((r) => (
@@ -89,7 +94,7 @@ export default function Inicio({ carga, onCarga, onEjemplo, onResumen }) {
           <li>Descarga la que se llama <strong>conversations-000.zip</strong>. El enlace caduca a las 24 horas.</li>
           <li>Vuelve aquí y elígelo sin abrirlo.</li>
         </ol>
-        <p>ChatGPT llegará pronto y podrás sumarlo al mismo resumen. Claude Code no se puede incluir: su exportación no trae las conversaciones.</p>
+        <p>ChatGPT llegará pronto y podrás sumarlo al mismo resumen. La exportación de Claude Code no trae las conversaciones.</p>
       </section>
     </main>
   );

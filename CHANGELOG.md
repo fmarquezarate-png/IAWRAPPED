@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.6.0 · 24/12/2026
+### Añadido
+- Pantalla «Habéis construido»: proyectos hechos con Claude Code, desde un archivo propio (`herramientas/proyectos.mjs`).
+
 ## 0.5.1 · 24/12/2026
 ### Corregido
 - Se explica que la exportación de Claude Code no trae conversaciones.

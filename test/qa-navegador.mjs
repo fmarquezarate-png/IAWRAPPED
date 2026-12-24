@@ -26,7 +26,7 @@ async function abrir(opciones, ancla = '', enInicio = false) {
 }
 const en = (p, id) => p.waitForSelector(`.p-${id}`, { timeout: 3000 }).then(() => true, () => false);
 
-const IDS = ['apertura', 'primera', 'total', 'palabras', 'hora', 'calendario', 'temas', 'reparto', 'modales', 'personalidad', 'resumen'];
+const IDS = ['apertura', 'primera', 'total', 'palabras', 'hora', 'calendario', 'temas', 'reparto', 'modales', 'construido', 'personalidad', 'resumen'];
 
 async function pantallas(nombre, opciones, ancla) {
   const p = await abrir({ ...opciones, reducedMotion: 'reduce' }, ancla);
@@ -35,7 +35,7 @@ async function pantallas(nombre, opciones, ancla) {
     await p.evaluate(() => document.fonts.ready);
     const mal = await p.evaluate(() => {
       const m = document.querySelector('.marco').getBoundingClientRect();
-      const cajas = [...document.querySelectorAll('.titular, .detalle, .otra-vez, .reloj, .mandos p, .cifra b, blockquote p, .primero span, .temas li, .modales dl, .resumen article, .resumen dl, .palabras svg, .reparto svg, .retrato')].map((e) => [e.className || e.tagName, e]);
+      const cajas = [...document.querySelectorAll('.titular, .detalle, .otra-vez, .reloj, .mandos p, .cifra b, blockquote p, .primero span, .temas li, .modales dl, .resumen article, .resumen dl, .palabras svg, .edificio span, .reparto svg, .retrato')].map((e) => [e.className || e.tagName, e]);
       const r = [];
       for (const [n, e] of cajas) {
         const c = e.getBoundingClientRect();
@@ -48,8 +48,8 @@ async function pantallas(nombre, opciones, ancla) {
         const h = document.querySelector(hijo)?.getBoundingClientRect(), q = document.querySelector(padre)?.getBoundingClientRect();
         if (h && (h.top < q.top || h.bottom > q.bottom)) r.push(`${hijo} no cabe`);
       }
-      const abajo = Math.max(...[...document.querySelectorAll('.reloj text, .reloj rect, .meses > div, .ia, .hoja')].map((e) => e.getBoundingClientRect().bottom));
-      const arriba = Math.min(...[...document.querySelectorAll('.reloj text, .reloj rect, .meses > div, .ia, .hoja')].map((e) => e.getBoundingClientRect().top));
+      const abajo = Math.max(...[...document.querySelectorAll('.reloj text, .reloj rect, .meses > div, .ia, .hoja, .edificio li')].map((e) => e.getBoundingClientRect().bottom));
+      const arriba = Math.min(...[...document.querySelectorAll('.reloj text, .reloj rect, .meses > div, .ia, .hoja, .edificio li')].map((e) => e.getBoundingClientRect().top));
       const pie = document.querySelector('.detalle')?.getBoundingClientRect().top;
       if (pie && abajo > pie + 1) r.push('el gráfico pisa el texto');
       if (arriba < document.querySelector('.titular').getBoundingClientRect().bottom - 8) r.push('el gráfico pisa el título');
@@ -98,6 +98,9 @@ async function importar(nombre, viewport) {
   };
   const elegir = (name, buffer) => p.setInputFiles('input[type=file]', { name, mimeType: 'application/zip', buffer });
   await revisar('inicio');
+  await elegir('proyectos.json', Buffer.from(JSON.stringify({ formato: 'ia-wrapped-proyectos', proyectos: [{ nombre: 'Uno', dias: { '2026-01-02': 2 } }] })));
+  await p.getByText('Añade ahora tus chats').waitFor();
+  await p.getByRole('button', { name: 'Empezar de cero' }).click();
   await elegir('manifest.json', Buffer.from('{"data_files":[]}'));
   await p.getByText('lista de descargas de Claude').waitFor();
   await revisar('error');
