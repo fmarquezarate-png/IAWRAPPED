@@ -1,41 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<title>Comprobador de exportaciones</title>
-<meta name="claude:search" content="Comprobador privado del formato de una exportación de ChatGPT o Claude. Se elige el ZIP o el JSON, se lee en el propio navegador y muestra solo nombres de campos y tipos, sin contenido de los chats, con un botón para copiar el resultado.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<style>
-:root{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#ffd60a;color:#14110f;font:17px/1.5 system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:32px 16px 48px}
-h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em;font-weight:900}
-p{margin:0 0 16px;max-width:60ch}
-label{display:block;background:#2340ff;color:#fff;border-radius:28px 28px 28px 4px;padding:24px;font-weight:750;font-size:20px;margin:24px 0}
-input{display:block;width:100%;margin-top:14px;font:16px system-ui;color:#fff;min-height:44px}
-input::file-selector-button{font:700 16px system-ui;min-height:44px;padding:0 20px;margin-right:12px;border:0;border-radius:22px;background:#fff;color:#14110f;cursor:pointer}
-button{font:750 17px system-ui;min-height:48px;padding:0 24px;border:0;border-radius:24px 24px 24px 4px;background:#14110f;color:#fff;cursor:pointer}
-:focus-visible{outline:3px solid #14110f;outline-offset:3px}
-pre{background:#fff;border-radius:12px;padding:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-#estado{font-weight:700}
-</style>
-</head>
-<body>
-<main>
-<h1>Mira la forma, no los chats</h1>
-<p>Elige el ZIP que te mandó ChatGPT o Claude. Se lee en tu navegador y no se envía a ningún sitio.</p>
-<p>El resultado lleva nombres de campos, tipos y cantidades. No lleva mensajes, títulos, fechas ni nombres de archivos adjuntos.</p>
-<label for="archivo">Tu exportación<input id="archivo" type="file" accept=".zip,.json"></label>
-<p id="estado" role="status"></p>
-<section id="salida" hidden>
-<p>Échale un vistazo. Si te parece bien, cópialo y pégalo en el chat.</p>
-<p><button id="copiar" type="button">Copiar resultado</button></p>
-<pre id="texto"></pre>
-</section>
-</main>
-<script>
 {
 const $ = (id) => document.getElementById(id);
 const MAXIMO = 500e6;
@@ -165,6 +127,3 @@ $('copiar').addEventListener('click', async () => {
   catch { getSelection().selectAllChildren($('texto')); $('copiar').textContent = 'Seleccionado: cópialo a mano'; }
 });
 }
-</script>
-</body>
-</html>

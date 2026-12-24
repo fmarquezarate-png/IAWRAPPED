@@ -16,6 +16,7 @@ async function abrir(opciones, ancla = '') {
   const contexto = await navegador.newContext(opciones);
   const p = await contexto.newPage();
   p.on('pageerror', (e) => fallos.push(`error: ${e.message}`));
+  p.on('console', (m) => { if (m.type() === 'error') fallos.push(`consola: ${m.text()}`); });
   p.on('request', (r) => { if (!r.url().startsWith(url)) fallos.push(`petición externa: ${r.url()}`); });
   await p.goto(url + ancla);
   return p;

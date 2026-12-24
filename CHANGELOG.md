@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.0 · 24/12/2026
+### Añadido
+- Preparada para Vercel, con cabeceras que impiden a la página enviar datos.
+- El comprobador de exportaciones, en `/comprobador`.
+- Página 404 e icono para la pantalla de inicio.
+
 ## 0.2.1 · 24/12/2026
 ### Añadido
 - Comprobador del formato de una exportación (`herramientas/ver-formato.html`), sin enseñar contenido.

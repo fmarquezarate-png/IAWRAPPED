@@ -7,7 +7,7 @@
 | Claude | Ajustes → Privacidad → Exportar datos | Enlace por correo. ZIP con JSON | Según [guías de terceros](https://takeoutday.org/services/claude); falta contrastarlo con un archivo real |
 | Gemini | Google Takeout → Mi actividad → Gemini, en formato JSON | ZIP con un registro de actividad | Segunda versión. [Ayuda de Google](https://support.google.com/gemini/answer/16920332) |
 
-**Pendiente antes de programar:** confirmar los campos exactos con una exportación real de cada una. No se dan por buenos de memoria. Para verlos sin exponer los chats: `herramientas/ver-formato.html`, que solo enseña nombres de campos y tipos.
+**Pendiente antes de programar:** confirmar los campos exactos con una exportación real de cada una. No se dan por buenos de memoria. Para verlos sin exponer los chats: la página `/comprobador` (`public/comprobador.html`), que solo enseña nombres de campos y tipos.
 
 ## Formato común
 Cada importador entrega conversaciones con: IA de origen, título, fecha, y mensajes con quién habla, cuándo, texto y modelo (si consta). Todo lo demás se descarta.

@@ -1,7 +1,7 @@
-// Comprueba que herramientas/ver-formato.html describe la forma sin enseñar nada del contenido. Datos inventados.
+// Comprueba que public/comprobador.html describe la forma sin enseñar nada del contenido. Datos inventados.
 import { createRequire } from 'node:module';
 import { deflateRawSync } from 'node:zlib';
-import { pathToFileURL } from 'node:url';
+import { preview } from 'vite';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 function zip(archivos) {
@@ -22,12 +22,18 @@ const chats = [{
 }, { title: '', create_time: 1, otro: true, type: S, input: { [`${S}clave`]: S }, chat_messages: [{ sender: 'human', created_at: '2026-01-01T10:00:00.000Z' }] }];
 const bueno = zip([['conversations-000.json', JSON.stringify(chats)], ['conversations-001.json', '[]'], ['users.json', JSON.stringify([{ email_address: `${S}@x.es` }]), true], [`${S}.json`, '{"a":1}'], [`fotos/${S}.png`, 'x']]);
 
+const servidor = await preview({ preview: { port: 4197, strictPort: true } });
+const url = 'http://localhost:4197/';
 const navegador = await chromium.launch();
 const p = await navegador.newPage({ viewport: { width: 360, height: 740 } });
 const fallos = [], ok = (c, q) => { if (!c) fallos.push(q); };
 p.on('pageerror', (e) => fallos.push(e.message));
-p.on('request', (r) => { if (/^https?:/.test(r.url())) fallos.push(`petición: ${r.url()}`); });
-await p.goto(pathToFileURL('herramientas/ver-formato.html').href);
+p.on('console', (m) => { if (m.type() === 'error') fallos.push(`consola: ${m.text()}`); });
+p.on('request', (r) => { if (!r.url().startsWith(url) || r.method() !== 'GET') fallos.push(`petición: ${r.url()}`); });
+await p.goto(`${url}comprobador.html`);
+// Las cabeceras tienen que cortar cualquier envío, aunque alguien lo programara por error.
+ok(await p.evaluate(() => new Promise((si) => { addEventListener('securitypolicyviolation', () => si(true), { once: true }); fetch('/').then(() => si(false), () => {}); })), 'la página puede enviar datos');
+fallos.splice(0, fallos.length, ...fallos.filter((f) => !/connect-src|Refused to connect|Connecting to/.test(f)));
 const probar = async (name, buffer) => {
   await p.setInputFiles('#archivo', { name, mimeType: '', buffer });
   await p.waitForFunction(() => !/Leyendo/.test(document.getElementById('estado').textContent));
@@ -44,4 +50,5 @@ for (const [n, b] of [['roto.zip', Buffer.from('nada')], ['cortado.zip', bueno.s
 }
 ok((await probar('conversations.json', Buffer.from(`{${S}`))).texto.includes('no es un JSON válido'), 'JSON roto sin aviso');
 await navegador.close();
+await servidor.close();
 console.log(texto); console.log(fallos.length ? fallos.join('\n') : 'SIN ERRORES'); process.exit(fallos.length ? 1 : 0);

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comprobador de exportaciones</title>
+<meta name="claude:search" content="Comprobador privado del formato de una exportación de ChatGPT o Claude. Se elige el ZIP o el JSON, se lee en el propio navegador y muestra solo nombres de campos y tipos, sin contenido de los chats, con un botón para copiar el resultado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/comprobador.css">
+</head>
+<body>
+<main>
+<h1>Mira la forma, no los chats</h1>
+<p>Elige el ZIP que te mandó ChatGPT o Claude. Se lee en tu navegador y no se envía a ningún sitio.</p>
+<p>El resultado lleva nombres de campos, tipos y cantidades. No lleva mensajes, títulos, fechas ni nombres de archivos adjuntos.</p>
+<label for="archivo">Tu exportación<input id="archivo" type="file" accept=".zip,.json"></label>
+<p id="estado" role="status"></p>
+<section id="salida" hidden>
+<p>Échale un vistazo. Si te parece bien, cópialo y pégalo en el chat.</p>
+<p><button id="copiar" type="button">Copiar resultado</button></p>
+<pre id="texto"></pre>
+</section>
+</main>
+<script src="/comprobador.js"></script>
+</body>
+</html>

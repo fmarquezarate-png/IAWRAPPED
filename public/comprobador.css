@@ -1,0 +1,14 @@
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffd60a;color:#14110f;font:17px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:32px 16px 48px}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em;font-weight:900}
+p{margin:0 0 16px;max-width:60ch}
+label{display:block;background:#2340ff;color:#fff;border-radius:28px 28px 28px 4px;padding:24px;font-weight:750;font-size:20px;margin:24px 0}
+input{display:block;width:100%;margin-top:14px;font:16px system-ui;color:#fff;min-height:44px}
+input::file-selector-button{font:700 16px system-ui;min-height:44px;padding:0 20px;margin-right:12px;border:0;border-radius:22px;background:#fff;color:#14110f;cursor:pointer}
+button{font:750 17px system-ui;min-height:48px;padding:0 24px;border:0;border-radius:24px 24px 24px 4px;background:#14110f;color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #14110f;outline-offset:3px}
+pre{background:#fff;border-radius:12px;padding:16px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#estado{font-weight:700}
+a{color:inherit;font-weight:750}
