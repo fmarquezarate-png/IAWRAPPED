@@ -1,6 +1,6 @@
-# Personalidades: reglas propuestas
+# Personalidades: reglas
 
-> **Pendiente de que Fran las valide.** El código está en `src/calculo/personalidad.js`; el dibujo y la frase, en `src/historia/personajes.js`.
+> **Validadas por Fran el 24/12/2026.** El código está en `src/calculo/personalidad.js`; el dibujo y la frase, en `src/historia/personajes.js`.
 
 | Personalidad | Sale si… |
 |---|---|

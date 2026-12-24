@@ -1,4 +1,4 @@
-// Reglas PROPUESTAS, pendientes de que Fran las valide (docs/producto/PERSONALIDADES.md).
+// Reglas validadas por Fran el 24/12/2026; los umbrales se ajustarán con exportaciones reales (docs/producto/PERSONALIDADES.md).
 // Gana la que más supera su propio umbral; si ninguna llega, Explorador.
 const REGLAS = [
   { id: 'buho', dato: 'noche', umbral: 0.35 },

@@ -12,4 +12,4 @@
 
 El porqué y lo descartado: `docs/producto/PROPUESTA.md`.
 
-**Sigue abierto:** el visto bueno al estilo tras ver la muestra, y las reglas de las personalidades. La del búho (35 % o más de los mensajes entre las 22:00 y las 4:00) es provisional.
+El estilo y las personalidades se cerraron después: `2026-12-24_estilo-validado.md`.

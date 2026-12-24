@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.1 · 24/12/2026
+### Añadido
+- Comprobador del formato de una exportación (`herramientas/ver-formato.html`), sin enseñar contenido.
+### Cambiado
+- Reglas de personalidad validadas.
+
 ## 0.2.0 · 24/12/2026
 ### Añadido
 - Las 11 pantallas de la historia.
