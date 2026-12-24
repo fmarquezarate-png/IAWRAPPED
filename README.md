@@ -2,7 +2,7 @@
 
 Tu año con la IA, contado como una historia a pantalla completa. Importas el archivo que te da tu asistente y la web calcula el resumen **en tu propio navegador**: tus conversaciones no se suben a ningún sitio.
 
-> **Estado: muestra visual (0.1.0).** Tres pantallas con datos inventados para validar el estilo. Todavía no se puede importar nada.
+> **Estado: historia completa con datos inventados (0.2.0).** Las 11 pantallas, con las cifras calculadas de verdad. Todavía no se puede importar nada.
 
 ## Por dónde empezar
 1. [Propuesta y decisiones](docs/producto/PROPUESTA.md)

@@ -39,6 +39,6 @@ Importar ChatGPT y Claude, ejemplo inventado, la historia, imagen para compartir
 ## Orden de trabajo
 1. ~~Cerrar las decisiones.~~ Hecho.
 2. Comprobar el formato con archivos reales, **en el ordenador de Fran o fuera del repo**.
-3. Tres pantallas de muestra con datos inventados para validar el estilo. **Hechas (0.1.0), pendientes del visto bueno de Fran.**
+3. Tres pantallas de muestra con datos inventados para validar el estilo. **Hechas y validadas (0.1.0); las 11 pantallas, en la 0.2.0.**
 4. Importadores y cálculo, con pruebas.
 5. Historia completa, compartir, revisión y publicación.

@@ -5,12 +5,16 @@ const DENTRO = 80;
 const LARGO = 130;
 const PICO = 219; // grados a los que apunta el pico de la burbuja sin girar
 
-export default function TuHora({ resumen: { mensajesPorHora, favorita } }) {
+export default function TuHora({ resumen: { porHora: mensajesPorHora, favorita } }) {
   const giro = favorita.hora * 15;
+  // El encuadre se ajusta a las barras (y a sus números), apunten hacia donde apunten.
+  const alturas = mensajesPorHora.map((m, h) => -Math.cos((h * Math.PI) / 12) * (DENTRO + (m / favorita.mensajes) * LARGO + (h % 6 ? 6 : 32)));
+  const arriba = Math.min(-DENTRO, ...alturas);
+  const alto = Math.max(DENTRO, ...alturas) - arriba;
   return (
     <div className="hora">
       <h2 className="titular">A las {hora(favorita.hora)} no hay quien te pare</h2>
-      <svg className="reloj" viewBox="-188 -188 376 376" aria-hidden="true">
+      <svg className="reloj" viewBox={`-188 ${arriba} 376 ${alto}`} aria-hidden="true">
         {mensajesPorHora.map((m, h) => (
           <g key={h} transform={`rotate(${h * 15})`}>
             <rect

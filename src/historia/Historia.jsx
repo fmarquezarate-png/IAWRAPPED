@@ -1,14 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Burbuja from './Burbuja.jsx';
 import Apertura from './pantallas/Apertura.jsx';
+import PrimeraPregunta from './pantallas/PrimeraPregunta.jsx';
+import Total from './pantallas/Total.jsx';
+import Palabras from './pantallas/Palabras.jsx';
 import TuHora from './pantallas/TuHora.jsx';
+import Calendario from './pantallas/Calendario.jsx';
+import Temas from './pantallas/Temas.jsx';
+import Reparto from './pantallas/Reparto.jsx';
+import Modales from './pantallas/Modales.jsx';
 import Personalidad from './pantallas/Personalidad.jsx';
+import Resumen from './pantallas/Resumen.jsx';
 
-// `sale`: punto del que nace la burbuja que lleva a la pantalla siguiente.
+// `sale`: punto del que nace la burbuja que lleva a otra pantalla. `hay`: si falta el dato, la pantalla se omite.
 const TODAS = [
   { id: 'apertura', Pantalla: Apertura, sale: ['74%', '46%'] },
-  { id: 'hora', Pantalla: TuHora, sale: ['50%', '54%'], hay: (r) => r.favorita },
-  { id: 'personalidad', Pantalla: Personalidad, sale: ['50%', '40%'], hay: (r) => r.personalidad },
+  { id: 'primera', Pantalla: PrimeraPregunta, sale: ['50%', '55%'], hay: (r) => r.primera },
+  { id: 'total', Pantalla: Total, sale: ['50%', '50%'] },
+  { id: 'palabras', Pantalla: Palabras, sale: ['30%', '70%'], hay: (r) => r.paginas >= 1 },
+  { id: 'hora', Pantalla: TuHora, sale: ['50%', '54%'] },
+  { id: 'calendario', Pantalla: Calendario, sale: ['50%', '60%'] },
+  { id: 'temas', Pantalla: Temas, sale: ['50%', '40%'], hay: (r) => r.temas.length >= 3, segundos: 10 },
+  { id: 'reparto', Pantalla: Reparto, sale: ['40%', '62%'], hay: (r) => r.ias.length > 1 },
+  { id: 'modales', Pantalla: Modales, sale: ['50%', '45%'], hay: (r) => r.modales.porFavor + r.modales.gracias > 0 },
+  { id: 'personalidad', Pantalla: Personalidad, sale: ['50%', '40%'], segundos: 10 },
+  { id: 'resumen', Pantalla: Resumen, sale: ['50%', '50%'] },
 ];
 const MANTENER_MS = 220;
 
@@ -62,9 +78,9 @@ export default function Historia({ resumen }) {
     onClick: () => { if (!mantuvo.current) accion(); mantuvo.current = false; },
   });
 
-  const { id, Pantalla, sale } = pantallas[i];
+  const { id, Pantalla, sale, segundos = 8 } = pantallas[i];
   return (
-    <main className={`marco p-${id}${pausa || mantiene ? ' en-pausa' : ''}`}>
+    <main style={{ '--segundos': `${segundos}s` }} className={`marco p-${id}${pausa || mantiene ? ' en-pausa' : ''}`}>
       <h1 className="solo-lector">Tu {resumen.anio} con la IA</h1>
       <section className="pantalla" key={id} aria-live="polite"><Pantalla resumen={resumen} /></section>
 
