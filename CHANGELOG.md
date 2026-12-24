@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.5.0 · 24/12/2026
+### Añadido
+- Se pueden ir sumando archivos: todo acaba en un solo resumen, sin repetir conversaciones.
+### Corregido
+- El comprobador lee a trozos: ya no falla con exportaciones enormes, como la de Claude Code, y entiende JSON por líneas.
+- Los ZIP de archivos enormes (ZIP64) se abren bien.
+
 ## 0.4.0 · 24/12/2026
 ### Añadido
 - Portada para elegir el archivo, con ayuda para conseguirlo y ejemplo.

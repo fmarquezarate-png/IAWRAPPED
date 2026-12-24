@@ -8,16 +8,24 @@
 .elegir .accion { font-size: clamp(26px, 8vw, 38px); font-weight: 900; font-stretch: 78%; line-height: 1; margin-bottom: 26px; }
 .elegir input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .elegir:focus-within { outline: 4px solid var(--tinta); outline-offset: 4px; border-radius: 24px; }
-.elegir.encima { transform: scale(1.03); }
+.encima .elegir, .encima .otro { transform: scale(1.03); }
 .puntos { display: flex; gap: 12px; }
 .puntos i { width: 18px; height: 18px; border-radius: 50%; background: var(--blanco); }
 .leyendo .puntos i { animation: escribe 1.2s ease-in-out infinite; } .leyendo .puntos i:nth-child(2) { animation-delay: .16s; } .leyendo .puntos i:nth-child(3) { animation-delay: .32s; }
 .aviso:not(:empty) { margin: 12px 0; padding: 16px 18px; border-radius: 18px 18px 18px 4px; background: var(--tinta); color: var(--blanco); font-weight: 650; }
-.boton, .anios button { min-height: 48px; border-radius: 24px 24px 24px 4px; background: var(--tinta); color: var(--blanco); font-weight: 750; font-size: 17px; padding: 0 24px; }
+.boton { min-height: 48px; border-radius: 24px 24px 24px 4px; background: var(--tinta); color: var(--blanco); font-weight: 750; font-size: 17px; padding: 0 24px; }
 .inicio button:focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; }
 .inicio > .boton { margin: 10px 0 0; }
 .inicio section { margin-top: 40px; }
-.anios { display: grid; gap: 12px; } .anios button { min-height: 72px; background: var(--azul); text-align: left; } .anios strong { font-size: 34px; font-weight: 900; font-stretch: 78%; margin-right: 10px; vertical-align: -4px; }
-.anios .enlace { min-height: 48px; background: none; color: inherit; text-decoration: underline; padding: 0; }
+.listo { display: grid; gap: 14px; }
+.listo ul { list-style: none; margin: 0; padding: 0; } .inicio .listo li { margin: 0; padding: 10px 0; border-top: 3px solid var(--tinta); font-size: 19px; }
+.listo li strong { font-size: 26px; font-weight: 900; font-stretch: 80%; margin-right: 8px; }
+.otro { position: relative; display: grid; place-items: center; min-height: 52px; border: 3px solid var(--tinta); border-radius: 26px 26px 26px 4px; font-weight: 750; cursor: pointer; }
+.otro input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.otro:focus-within { outline: 4px solid var(--azul); outline-offset: 3px; }
+.anio { min-height: 76px; padding: 0 24px; border-radius: 28px 28px 28px 4px; background: var(--azul); color: var(--blanco); text-align: left; font-weight: 650; }
+.anio strong { font-size: 32px; font-weight: 900; font-stretch: 78%; margin-right: 10px; vertical-align: -3px; }
+.listo + div { margin-bottom: 0; } .enlace { min-height: 48px; font-weight: 700; text-decoration: underline; justify-self: start; }
+.inicio button:disabled { opacity: .5; }
 .inicio ol { margin: 0 0 14px; padding-left: 22px; } .inicio li { margin-bottom: 8px; padding-left: 4px; }
 @media (prefers-reduced-motion: reduce) { .inicio * { animation: none !important; } }

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { importar } from '../src/importadores/index.js';
+import { leer, unir } from '../src/importadores/index.js';
 import { abrirZip, leerTexto } from '../src/importadores/zip.js';
 import { resumenesPorAnio } from '../src/calculo/resumen.js';
 import { EXPORTACION } from './datos-inventados/claude.js';
 import { zip } from './datos-inventados/zip.js';
 
+const importar = async (archivos) => unir(await Promise.all(archivos.map(leer)));
 const json = JSON.stringify(EXPORTACION);
 const archivo = (nombre, datos) => new File([datos], nombre);
 const bueno = () => archivo('conversations-000.zip', zip([['conversations.json', json]]));
@@ -15,6 +16,9 @@ describe('importador de Claude', () => {
     expect(c).toMatchObject({ ia: 'Claude', titulo: 'Receta de lentejas' });
     expect(c.mensajes.map((m) => [m.de, m.texto])).toEqual([['persona', 'Dame una receta, por favor'], ['ia', ''], ['persona', 'gracias']]);
     expect(c.mensajes[0].fecha.toISOString()).toBe('2026-03-02T12:00:00.123Z');
+  });
+  it('lee un ZIP64, el formato de los archivos enormes', async () => {
+    expect(await importar([archivo('conversations-000.zip', zip([['conversations.json', json]], { zip64: true }))])).toHaveLength(3);
   });
   it('un mensaje solo con imagen cuenta, sin texto; uno sin fecha válida, no', async () => {
     expect((await importar([bueno()]))[2].mensajes).toEqual([{ de: 'persona', fecha: new Date('2026-05-10T09:00:00Z'), texto: '' }]);
@@ -38,7 +42,7 @@ describe('importador de Claude', () => {
     ['vacío', 'x.zip', '', /vacío/],
     ['no es un ZIP', 'x.zip', 'hola', /dañado/],
     ['ZIP cortado', 'x.zip', zip([['conversations.json', json]]).subarray(0, 300), /dañado/],
-    ['ZIP sin chats', 'x.zip', zip([['memories.json', '[]']]), /no hay conversaciones/],
+    ['ZIP sin chats', 'x.zip', zip([['memories.json', '[]']]), /no están tus chats/],
     ['otro tipo', 'foto.png', 'x', /Elige el ZIP/],
   ])('explica el fallo: %s', async (_, nombre, datos, mensaje) => {
     await expect(importar([archivo(nombre, datos)])).rejects.toThrow(mensaje);

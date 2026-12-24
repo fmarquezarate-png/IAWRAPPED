@@ -104,15 +104,26 @@ async function importar(nombre, viewport) {
   await elegir('conversations-000.zip', zip([['conversations.json', JSON.stringify(EXPORTACION)]]));
   await p.getByRole('button', { name: /2025/ }).waitFor();
   await revisar('años');
+  // Sumar otro archivo, uno repetido y uno malo: suma lo nuevo, no duplica y no pierde lo que había.
+  const suelto = [chat('Otro', [mensaje('human', '2026-06-01T10:00:00Z', [texto('hola')])])];
+  await elegir('conversations.json', Buffer.from(JSON.stringify([...EXPORTACION, ...suelto])));
+  await p.getByText('4 conversaciones').waitFor();
+  await elegir('malo.zip', Buffer.from('nada'));
+  await p.getByText('dañado').waitFor();
+  ok(await p.getByText('4 conversaciones').isVisible(), `${nombre}: un archivo malo borra los buenos`);
+  await revisar('varios');
   await p.getByRole('button', { name: /2025/ }).click();
   await p.keyboard.press('ArrowRight');
   ok(await en(p, 'primera'), `${nombre}: el archivo propio no llega a la historia`);
   ok((await p.textContent('blockquote')).includes('<img src=x'), `${nombre}: el texto del chat no se pinta como texto`);
   ok(!(await p.locator('blockquote img').count()), `${nombre}: el texto del chat se pinta como HTML`);
   await p.getByRole('button', { name: 'Salir' }).click();
-  // Cifras enormes: un solo año, así que entra directo.
+  ok(await p.getByText('4 conversaciones').isVisible(), `${nombre}: al salir se pierden los archivos`);
+  await p.getByRole('button', { name: 'Empezar de cero' }).click();
+  // Cifras enormes.
   const largo = Array.from({ length: 40 }, (_, i) => chat('x', Array.from({ length: 30 }, (_, k) => mensaje('human', `2026-0${1 + (i % 9)}-1${k % 10}T10:00:00Z`, [texto('supercalifragilisticoespialidoso'.repeat(k ? 1 : 6) + ' palabra'.repeat(1000))]))));
   await elegir('conversations-000.zip', zip([['conversations.json', JSON.stringify(largo)]]));
+  await p.getByRole('button', { name: /Ver mi 2026/ }).click();
   for (const id of ['apertura', 'primera', 'total', 'palabras']) {
     ok(await en(p, id), `${nombre}: con cifras enormes no llega a ${id}`);
     ok(await p.evaluate(() => [...document.querySelectorAll('.titular, .detalle, blockquote p')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight)), `${nombre}/${id}: cifras enormes no caben`);

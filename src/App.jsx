@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Historia from './historia/Historia.jsx';
-import Inicio from './inicio/Inicio.jsx';
+import Inicio, { SIN_CARGA } from './inicio/Inicio.jsx';
 import { PERSONAJES } from './historia/personajes.js';
 import { diaYMes } from './historia/formato.js';
 import { resumenDelAnio } from './calculo/resumen.js';
@@ -17,9 +17,12 @@ function ejemplo() {
 
 export default function App() {
   const [vista, setVista] = useState(null);
+  const [carga, setCarga] = useState(SIN_CARGA);
   if (vista) return <Historia {...vista} onSalir={() => setVista(null)} />;
   return (
     <Inicio
+      carga={carga}
+      onCarga={setCarga}
       onEjemplo={() => setVista({ resumen: ejemplo(), etiqueta: 'Ejemplo con datos inventados' })}
       onResumen={(resumen) => setVista({ resumen, etiqueta: `Del 1 de enero al ${diaYMes(resumen.hasta)}` })}
     />
