@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.6.1 · 24/12/2026
+### Corregido
+- El comprobador deja elegir archivos `.jsonl`, como el historial de Claude Code.
+
 ## 0.6.0 · 24/12/2026
 ### Añadido
 - Pantalla «Habéis construido»: proyectos hechos con Claude Code, desde un archivo propio (`herramientas/proyectos.mjs`).
