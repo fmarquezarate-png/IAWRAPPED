@@ -28,7 +28,7 @@ const TODAS = [
 ];
 const MANTENER_MS = 220;
 
-export default function Historia({ resumen }) {
+export default function Historia({ resumen, etiqueta, onSalir }) {
   const pantallas = TODAS.filter((p) => !p.hay || p.hay(resumen));
   const [i, setI] = useState(0);
   const [destino, setDestino] = useState(null);
@@ -95,11 +95,14 @@ export default function Historia({ resumen }) {
             </span>
           ))}
         </div>
-        <p>Ejemplo con datos inventados</p>
+        <p>{etiqueta}</p>
         <button className="pausa" aria-label={pausa ? 'Seguir' : 'Pausar'} onClick={() => setPausa(!pausa)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {pausa ? <path d="M7 4l13 8-13 8z" /> : <path d="M6 4h4v16H6zM14 4h4v16h-4z" />}
           </svg>
+        </button>
+        <button className="salir" aria-label="Salir" onClick={onSalir}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
       </header>
 

@@ -31,14 +31,16 @@ button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 .izquierda { left: 0; width: 30%; }
 .derecha { right: 0; width: 70%; }
 .mandos { position: absolute; inset: 0 0 auto; padding: 14px 6cqw 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; pointer-events: none; }
-.mandos p { font-size: 14px; font-weight: 600; }
+.mandos p { flex: 1;  font-size: 14px; font-weight: 600; }
 .progreso { display: flex; gap: 5px; width: 100%; }
 .progreso span { flex: 1; height: 5px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, currentColor 28%, transparent); }
 .progreso i { display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; }
 .progreso .hecha i { transform: none; }
 .progreso .ahora i { animation: llena var(--segundos) linear forwards; }
-.pausa { width: 44px; height: 44px; margin-right: -10px; pointer-events: auto; }
+.pausa, .salir { width: 44px; height: 44px; pointer-events: auto; }
 .pausa svg { width: 22px; fill: currentColor; display: block; margin: auto; }
+.salir { margin-right: -10px; }
+.salir svg { width: 24px; display: block; margin: auto; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
 .otra-vez { position: absolute; left: 6cqw; bottom: 5cqh; min-height: 48px; padding: 0 24px; border-radius: 24px 24px 24px 4px; background: var(--tinta); color: var(--blanco); font-weight: 750; font-size: 16px; animation: aparece .4s 1.9s var(--entra) backwards; }
 .otra-vez:active { transform: scale(.97); }
 

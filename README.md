@@ -2,7 +2,7 @@
 
 Tu año con la IA, contado como una historia a pantalla completa. Importas el archivo que te da tu asistente y la web calcula el resumen **en tu propio navegador**: tus conversaciones no se suben a ningún sitio.
 
-> **Estado: historia completa con datos inventados (0.2.0).** Las 11 pantallas, con las cifras calculadas de verdad. Todavía no se puede importar nada.
+> **Estado: importa Claude (0.4.0).** Se elige el ZIP y sale la historia. ChatGPT, pendiente.
 
 ## Por dónde empezar
 1. [Propuesta y decisiones](docs/producto/PROPUESTA.md)

@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.4.0 · 24/12/2026
+### Añadido
+- Portada para elegir el archivo, con ayuda para conseguirlo y ejemplo.
+- Importador de Claude: lee el ZIP en segundo plano, sin que los chats salgan del navegador.
+- Elección de año si el archivo tiene más de uno, y botón para salir de la historia.
+
 ## 0.3.0 · 24/12/2026
 ### Añadido
 - Preparada para Vercel, con cabeceras que impiden a la página enviar datos.

@@ -2,6 +2,8 @@
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { preview } from 'vite';
+import { zip } from './datos-inventados/zip.js';
+import { EXPORTACION, chat, mensaje, texto } from './datos-inventados/claude.js';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -12,13 +14,14 @@ const navegador = await chromium.launch();
 const fallos = [];
 const ok = (cond, que) => { if (!cond) fallos.push(que); };
 
-async function abrir(opciones, ancla = '') {
+async function abrir(opciones, ancla = '', enInicio = false) {
   const contexto = await navegador.newContext(opciones);
   const p = await contexto.newPage();
   p.on('pageerror', (e) => fallos.push(`error: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error') fallos.push(`consola: ${m.text()}`); });
   p.on('request', (r) => { if (!r.url().startsWith(url)) fallos.push(`petición externa: ${r.url()}`); });
   await p.goto(url + ancla);
+  if (!enInicio) await p.getByRole('button', { name: 'Ver un ejemplo' }).click();
   return p;
 }
 const en = (p, id) => p.waitForSelector(`.p-${id}`, { timeout: 3000 }).then(() => true, () => false);
@@ -86,7 +89,41 @@ async function pausaYSolo() {
   ok(await p.waitForSelector('.p-primera', { timeout: 10000 }).then(() => true, () => false), 'no avanza sola');
 }
 
+async function importar(nombre, viewport) {
+  const p = await abrir({ viewport, reducedMotion: 'reduce', timezoneId: 'Europe/Madrid' }, '', true);
+  const revisar = async (donde) => {
+    await p.evaluate(axe);
+    (await p.evaluate(() => axe.run())).violations.forEach((v) => fallos.push(`${nombre}/${donde}: axe ${v.id} ${v.nodes[0].target}`));
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${nombre}/${donde}: se sale a lo ancho`);
+  };
+  const elegir = (name, buffer) => p.setInputFiles('input[type=file]', { name, mimeType: 'application/zip', buffer });
+  await revisar('inicio');
+  await elegir('manifest.json', Buffer.from('{"data_files":[]}'));
+  await p.getByText('lista de descargas de Claude').waitFor();
+  await revisar('error');
+  await elegir('conversations-000.zip', zip([['conversations.json', JSON.stringify(EXPORTACION)]]));
+  await p.getByRole('button', { name: /2025/ }).waitFor();
+  await revisar('años');
+  await p.getByRole('button', { name: /2025/ }).click();
+  await p.keyboard.press('ArrowRight');
+  ok(await en(p, 'primera'), `${nombre}: el archivo propio no llega a la historia`);
+  ok((await p.textContent('blockquote')).includes('<img src=x'), `${nombre}: el texto del chat no se pinta como texto`);
+  ok(!(await p.locator('blockquote img').count()), `${nombre}: el texto del chat se pinta como HTML`);
+  await p.getByRole('button', { name: 'Salir' }).click();
+  // Cifras enormes: un solo año, así que entra directo.
+  const largo = Array.from({ length: 40 }, (_, i) => chat('x', Array.from({ length: 30 }, (_, k) => mensaje('human', `2026-0${1 + (i % 9)}-1${k % 10}T10:00:00Z`, [texto('supercalifragilisticoespialidoso'.repeat(k ? 1 : 6) + ' palabra'.repeat(1000))]))));
+  await elegir('conversations-000.zip', zip([['conversations.json', JSON.stringify(largo)]]));
+  for (const id of ['apertura', 'primera', 'total', 'palabras']) {
+    ok(await en(p, id), `${nombre}: con cifras enormes no llega a ${id}`);
+    ok(await p.evaluate(() => [...document.querySelectorAll('.titular, .detalle, blockquote p')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight)), `${nombre}/${id}: cifras enormes no caben`);
+    await p.keyboard.press('ArrowRight');
+  }
+  ok((await p.textContent('.mandos p')).startsWith('Del 1 de enero al'), `${nombre}: falta el periodo`);
+}
+
 await Promise.all([
+  importar('importar móvil', { width: 360, height: 640 }),
+  importar('importar escritorio', { width: 1280, height: 800 }),
   pantallas('móvil', { viewport: { width: 390, height: 844 } }),
   pantallas('móvil pequeño', { viewport: { width: 320, height: 568 } }),
   pantallas('navegador de iPhone', { viewport: { width: 390, height: 664 } }),

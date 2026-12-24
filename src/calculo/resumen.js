@@ -69,6 +69,7 @@ export function resumenDelAnio(conversaciones, { anio, hasta }) {
 
   return {
     anio,
+    hasta,
     chats,
     mensajes,
     palabras: totalPalabras,
@@ -96,4 +97,17 @@ export function resumenDelAnio(conversaciones, { anio, hasta }) {
       temasDistintos: porTema.size,
     }),
   };
+}
+
+/** Un resumen por cada año con mensajes, del más reciente al más antiguo. El último llega hasta la última fecha del archivo. */
+export function resumenesPorAnio(conversaciones) {
+  const anios = new Set();
+  let ultima = 0;
+  for (const c of conversaciones) for (const m of c.mensajes) {
+    ultima = Math.max(ultima, m.fecha.getTime());
+    if (m.de === 'persona') anios.add(m.fecha.getFullYear());
+  }
+  const fin = new Date(ultima);
+  return [...anios].sort((a, b) => b - a).map((anio) =>
+    resumenDelAnio(conversaciones, { anio, hasta: anio === fin.getFullYear() ? fin : new Date(anio, 11, 31) }));
 }
