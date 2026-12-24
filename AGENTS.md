@@ -1,7 +1,7 @@
 # IA Wrapped · instrucciones para agentes
 
 - Habla con Fran en castellano, con tuteo y paso a paso: sabe poco de programación y aprende haciendo.
-- **No programes una función hasta que su decisión esté cerrada** en `docs/decisiones/`. Lo abierto está en `docs/producto/PROPUESTA.md`.
+- **No programes una función hasta que su decisión esté cerrada** en `docs/decisiones/`. El plan está en `docs/producto/PROPUESTA.md`.
 
 ## Invariantes
 - **Privacidad:** el archivo se procesa en el navegador. Ni su contenido, ni títulos, ni estadísticas salen del aparato. Sin analítica que los toque. Cambiar esto exige una decisión expresa de Fran.
@@ -18,6 +18,9 @@ Una pantalla no calcula; un importador no conoce las pantallas.
 
 ## Skills
 Antes de animar, `direccion-de-movimiento`; antes de dar por buena una pantalla, `diseno-sin-plantilla`; antes de publicar, `publicar-web`.
+
+## Comprobar antes de subir
+`npm test` y `npm run qa` (tiene que terminar en `SIN ERRORES`). Cada cambio visible sube la versión de `package.json` y se apunta en `CHANGELOG.md`.
 
 ## Commits
 En castellano, con prefijo `docs:`, `feat:`, `fix:`, `refactor:` o `chore:`.

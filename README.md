@@ -2,10 +2,10 @@
 
 Tu año con la IA, contado como una historia a pantalla completa. Importas el archivo que te da tu asistente y la web calcula el resumen **en tu propio navegador**: tus conversaciones no se suben a ningún sitio.
 
-> **Estado: propuesta.** Están la estructura, las skills y los criterios. La web todavía no está programada.
+> **Estado: muestra visual (0.1.0).** Tres pantallas con datos inventados para validar el estilo. Todavía no se puede importar nada.
 
 ## Por dónde empezar
-1. [Propuesta y decisiones por cerrar](docs/producto/PROPUESTA.md)
+1. [Propuesta y decisiones](docs/producto/PROPUESTA.md)
 2. [Guion de pantallas y dirección visual](docs/diseno/GUION-VISUAL.md)
 3. [Qué se importa y qué se puede calcular](docs/datos/QUE-SE-IMPORTA.md)
 
@@ -20,6 +20,13 @@ Tu año con la IA, contado como una historia a pantalla completa. Importas el ar
 | `public/` | Iconos, tipografías e imagen de portada |
 | `test/datos-inventados/` | Exportaciones falsas para probar |
 | `.claude/skills/` | Skills revisadas: movimiento, diseño y publicación |
+
+## Probarlo en un ordenador
+1. Instala [Node.js](https://nodejs.org) 22 o superior.
+2. `npm install` descarga las piezas; solo la primera vez.
+3. `npm run dev` lo pone en marcha y te da una dirección para abrir en el navegador.
+
+Pruebas: `npm test` (cálculo) y `npm run qa` (pantallas y gestos; necesita Playwright).
 
 ## Regla número uno
 Este repositorio es público. **Ningún chat real entra aquí**, ni siquiera para probar. Tus exportaciones se guardan fuera de esta carpeta.

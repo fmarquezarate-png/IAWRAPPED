@@ -12,7 +12,9 @@ Una web donde sueltas el archivo de tus chats con la IA y, en menos de un minuto
 4. **La historia:** toque a la derecha avanza, a la izquierda vuelve, mantener pausa.
 5. **Compartir:** imagen vertical en la que eliges qué datos salen.
 
-## Decisiones por cerrar
+## Decisiones
+**Las siete recomendaciones quedaron validadas por Fran el 24/12/2026** ([registro](../decisiones/2026-12-24_criterios-iniciales.md)).
+
 | # | Decisión | Recomendación | Por qué |
 |---|---|---|---|
 | 1 | Qué se importa primero | **ChatGPT y Claude**; Gemini en la segunda versión | Traen conversaciones completas. La de Gemini es un registro de actividad con otra forma |
@@ -35,8 +37,8 @@ Importar ChatGPT y Claude, ejemplo inventado, la historia, imagen para compartir
 - **El nombre.** «Wrapped» se asocia a Spotify. Para uso personal sirve; si se promociona, conviene revisarlo o cambiarlo.
 
 ## Orden de trabajo
-1. Cerrar las decisiones.
+1. ~~Cerrar las decisiones.~~ Hecho.
 2. Comprobar el formato con archivos reales, **en el ordenador de Fran o fuera del repo**.
-3. Tres pantallas de muestra con datos inventados para validar el estilo.
+3. Tres pantallas de muestra con datos inventados para validar el estilo. **Hechas (0.1.0), pendientes del visto bueno de Fran.**
 4. Importadores y cálculo, con pruebas.
 5. Historia completa, compartir, revisión y publicación.
